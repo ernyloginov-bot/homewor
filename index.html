@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>algebra homework</title>
+  <style>
+    /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f4f7fc;
+      min-height: 100vh;
+      padding: 24px 16px;
+      color: #1e293b;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 24px;
+      padding: 24px 20px 32px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    /* ----- header ----- */
+    .quiz-header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e9edf2;
+      margin-bottom: 28px;
+    }
+
+    .quiz-header h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #0b1e33;
+    }
+
+    .quiz-header p {
+      color: #475569;
+      margin-top: 6px;
+      font-size: 1rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 6px;
+      margin-top: 16px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #2563eb;
+      border-radius: 6px;
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    /* ----- section titles ----- */
+    .section-title {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #1e293b;
+      margin: 32px 0 16px 0;
+      padding-left: 10px;
+      border-left: 4px solid #2563eb;
+    }
+
+    .section-title.bonus {
+      border-left-color: #b45309;
+      color: #78350f;
+    }
+
+    /* ----- question cards ----- */
+    .question-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      transition: box-shadow 0.1s ease;
+    }
+
+    .question-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .q-number {
+      display: inline-block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 2px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .star-card .q-number {
+      background: #fffbeb;
+      color: #b45309;
+    }
+
+    .question-text {
+      font-weight: 500;
+      font-size: 1rem;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .expression {
+      font-family: 'Courier New', monospace;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1e293b;
+      background: #f8fafc;
+      padding: 6px 14px;
+      border-radius: 10px;
+      display: inline-block;
+      margin: 8px 0 6px 0;
+      border: 1px solid #e9edf2;
+    }
+
+    .condition {
+      color: #475569;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .condition span {
+      font-weight: 600;
+      color: #0b1e33;
+      background: #f1f5f9;
+      padding: 0 6px;
+      border-radius: 4px;
+    }
+
+    .answer-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .answer-row label {
+      font-weight: 500;
+      color: #334155;
+      font-size: 0.95rem;
+    }
+
+    .answer-input {
+      flex: 0 0 120px;
+      padding: 10px 14px;
+      border: 2px solid #d1d9e6;
+      border-radius: 10px;
+      background: white;
+      font-size: 1rem;
+      font-weight: 500;
+      font-family: 'Courier New', monospace;
+      color: #0f172a;
+      outline: none;
+      transition: 0.15s;
+    }
+
+    .answer-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .answer-input.correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .answer-input.wrong {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .star-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 1px 10px;
+      border-radius: 30px;
+      margin-left: 10px;
+      letter-spacing: 0.3px;
+      vertical-align: middle;
+    }
+
+    /* ----- submit button ----- */
+    .submit-btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      margin-top: 24px;
+      border: none;
+      border-radius: 14px;
+      background: #2563eb;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      letter-spacing: 0.3px;
+    }
+
+    .submit-btn:hover {
+      background: #1d4ed8;
+      transform: scale(0.99);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+      transform: none;
+    }
+
+    /* ----- result panel ----- */
+    .result-panel {
+      display: none;
+      margin-top: 28px;
+      padding: 24px 20px;
+      border-radius: 20px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .result-panel.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .score-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #1e293b;
+      text-align: center;
+    }
+
+    .grade-display {
+      font-size: 3.8rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.2;
+      margin: 6px 0 2px;
+    }
+
+    .grade-5 { color: #16a34a; }
+    .grade-4 { color: #2563eb; }
+    .grade-3 { color: #ca8a04; }
+    .grade-2 { color: #ea580c; }
+    .grade-1 { color: #dc2626; }
+
+    .stars-visual {
+      font-size: 1.8rem;
+      text-align: center;
+      letter-spacing: 4px;
+      margin: 4px 0;
+    }
+
+    .grade-label {
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .feedback-list {
+      text-align: left;
+      margin-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 16px;
+    }
+
+    .feedback-item {
+      padding: 6px 12px;
+      margin: 4px 0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .feedback-item.correct-fb {
+      background: #f0fdf4;
+      color: #166534;
+    }
+
+    .feedback-item.wrong-fb {
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .retry-btn {
+      display: inline-block;
+      margin: 18px auto 0;
+      padding: 10px 28px;
+      border: 2px solid #cbd5e1;
+      border-radius: 30px;
+      background: transparent;
+      color: #1e293b;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .retry-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    /* small adjustments */
+    .mt-1 { margin-top: 8px; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header -->
+  <div class="quiz-header">
+    <h1>algebra homework</h1>
+    <p>Substitute the given values and evaluate each expression</p>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- regular section -->
+  <div class="section-title">Regular tasks</div>
+
+  <!-- Q1 -->
+  <div class="question-card">
+    <div class="q-number">1</div>
+    <div class="question-text">Evaluate the expression:</div>
+    <div class="expression">x + 2 + x</div>
+    <div class="condition">given that <span>x = 6</span></div>
+    <div class="answer-row">
+      <label>Answer:</label>
+      <input type="number" class="answer-input" id="q1" placeholder="?" data-answer="14">
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-card">
+    <div class="q-number">2</div>
+    <div class="question-text">Evaluate the expression:</div>
+    <div class="expression">3y + 5</div>
+    <div class="condition">given that <span>y = 4</span></div>
+    <div class="answer-row">
+      <label>Answer:</label>
+      <input type="number" class="answer-input" id="q2" placeholder="?" data-answer="17">
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-card">
+    <div class="q-number">3</div>
+    <div class="question-text">Evaluate the expression:</div>
+    <div class="expression">2a − 3</div>
+    <div class="condition">given that <span>a = 7</span></div>
+    <div class="answer-row">
+      <label>Answer:</label>
+      <input type="number" class="answer-input" id="q3" placeholder="?" data-answer="11">
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-card">
+    <div class="q-number">4</div>
+    <div class="question-text">Evaluate the expression:</div>
+    <div class="expression">a + b + 5</div>
+    <div class="condition">given that <span>a = 3</span> and <span>b = 4</span></div>
+    <div class="answer-row">
+      <label>Answer:</label>
+      <input type="number" class="answer-input" id="q4" placeholder="?" data-answer="12">
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-card">
+    <div class="q-number">5</div>
+    <div class="question-text">Evaluate the expression:</div>
+    <div class="expression">4m − m</div>
+    <div class="condition">given that <span>m = 5</span></div>
+    <div class="answer-row">
+      <label>Answer:</label>
+      <input type="number" class="answer-input" id="q5" placeholder="?" data-answer="15">
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-card">
+    <div class="q-number">6</div>
+    <div class="question-text">Evaluate the expression:</div>
+    <div class="expression">x² + 2x</div>
+    <div class="condition">given that <span>x = 3</span></div>
+    <div class="answer-row">
+      <label>Answer:</label>
+      <input type="number" class="answer-input" id="q6" placeholder="?" data-answer="15">
+    </div>
+  </div>
+
+  <!-- bonus section -->
+  <div class="section-title bonus">a task of increased difficulty</div>
+
+  <!-- Q7 star -->
+  <div class="question-card star-card">
+    <div class="q-number"></div>
+    <div class="question-text">a task of increased difficulty</div>
+    <div class="expression">2(x + 3) − x</div>
+    <div class="condition">given that <span>x = 5</span></div>
+    <div class="answer-row">
+      <label>Answer:</label>
+      <input type="number" class="answer-input" id="q7" placeholder="?" data-answer="11">
+    </div>
+  </div>
+
+  <!-- Q8 star -->
+  <div class="question-card star-card">
+    <div class="q-number"></div>
+    <div class="question-text">a task of increased difficulty</div>
+    <div class="expression">(a + b)² − a * b</div>
+    <div class="condition">given that <span>a = 2</span> and <span>b = 3</span></div>
+    <div class="answer-row">
+      <label>Answer:</label>
+      <input type="number" class="answer-input" id="q8" placeholder="?" data-answer="19">
+    </div>
+  </div>
+
+  <!-- submit -->
+  <button class="submit-btn" id="submitBtn">Check answers</button>
+
+  <!-- result panel -->
+  <div class="result-panel" id="resultPanel">
+    <div class="score-text" id="scoreText"></div>
+    <div class="grade-display" id="gradeDisplay"></div>
+    <div class="stars-visual" id="starsVisual"></div>
+    <div class="grade-label" id="gradeLabel"></div>
+    <div class="feedback-list" id="feedbackList"></div>
+    <div class="text-center">
+      <button class="retry-btn" id="retryBtn">Try again</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  (function() {
+    const totalQuestions = 8;
+    const inputs = document.querySelectorAll('.answer-input');
+    const progressFill = document.getElementById('progressFill');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultPanel = document.getElementById('resultPanel');
+    const scoreText = document.getElementById('scoreText');
+    const gradeDisplay = document.getElementById('gradeDisplay');
+    const starsVisual = document.getElementById('starsVisual');
+    const gradeLabel = document.getElementById('gradeLabel');
+    const feedbackList = document.getElementById('feedbackList');
+    const retryBtn = document.getElementById('retryBtn');
+
+    // update progress bar
+    function updateProgress() {
+      let filled = 0;
+      inputs.forEach(inp => {
+        if (inp.value.trim() !== '') filled++;
+      });
+      const pct = (filled / totalQuestions) * 100;
+      progressFill.style.width = pct + '%';
+    }
+
+    inputs.forEach(input => {
+      input.addEventListener('input', updateProgress);
+    });
+
+    // check answers
+    function checkAnswers() {
+      let correct = 0;
+      const feedbackItems = [];
+
+      inputs.forEach((inp, idx) => {
+        const userVal = inp.value.trim();
+        const userAnswer = userVal === '' ? NaN : Number(userVal);
+        const correctAnswer = Number(inp.dataset.answer);
+        const card = inp.closest('.question-card');
+
+        inp.classList.remove('correct', 'wrong');
+
+        if (userAnswer === correctAnswer) {
+          inp.classList.add('correct');
+          correct++;
+          feedbackItems.push(`<div class="feedback-item correct-fb">✓ Question ${idx+1}: correct (${correctAnswer})</div>`);
+        } else {
+          inp.classList.add('wrong');
+          feedbackItems.push(`<div class="feedback-item wrong-fb">✗ Question ${idx+1}: wrong — correct answer is ${correctAnswer}</div>`);
+        }
+      });
+
+      // grade (5‑point)
+      let grade, gradeClass, label, stars;
+      if (correct === 8) {
+        grade = 5; gradeClass = 'grade-5'; label = 'Excellent'; stars = '★ ★ ★ ★ ★';
+      } else if (correct >= 6) {
+        grade = 4; gradeClass = 'grade-4'; label = 'Good'; stars = '★ ★ ★ ★ ☆';
+      } else if (correct >= 4) {
+        grade = 3; gradeClass = 'grade-3'; label = 'Satisfactory'; stars = '★ ★ ★ ☆ ☆';
+      } else if (correct >= 2) {
+        grade = 2; gradeClass = 'grade-2'; label = 'Needs improvement'; stars = '★ ★ ☆ ☆ ☆';
+      } else {
+        grade = 1; gradeClass = 'grade-1'; label = 'Try harder'; stars = '★ ☆ ☆ ☆ ☆';
+      }
+
+      scoreText.textContent = `You answered ${correct} out of ${totalQuestions} correctly`;
+      gradeDisplay.textContent = grade;
+      gradeDisplay.className = 'grade-display ' + gradeClass;
+      starsVisual.textContent = stars;
+      gradeLabel.textContent = label;
+      gradeLabel.className = 'grade-label ' + gradeClass;
+      feedbackList.innerHTML = feedbackItems.join('');
+
+      resultPanel.classList.add('show');
+      submitBtn.disabled = true;
+
+      // scroll to result
+      resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // reset quiz
+    function resetQuiz() {
+      inputs.forEach(inp => {
+        inp.value = '';
+        inp.classList.remove('correct', 'wrong');
+      });
+      resultPanel.classList.remove('show');
+      submitBtn.disabled = false;
+      progressFill.style.width = '0%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // event listeners
+    submitBtn.addEventListener('click', checkAnswers);
+    retryBtn.addEventListener('click', resetQuiz);
+
+    // also allow Enter key on any input to submit
+    inputs.forEach(inp => {
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (!submitBtn.disabled) {
+            checkAnswers();
+          }
+        }
+      });
+    });
+
+  })();
+</script>
+</body>
+</html>
